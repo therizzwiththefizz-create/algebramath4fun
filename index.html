@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algebra Problems 4 Fun</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0d0e18;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #191a2b;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid #30314b;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #a394ff;
+}
+
+input {
+    padding: 12px;
+    border-radius: 9px;
+    background: #292a40;
+    color: white;
+    border: 1px solid #454563;
+    width: 240px;
+}
+
+.hero {
+    margin: 30px;
+    padding: 45px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #5036a8, #192e69);
+}
+
+.hero h1 {
+    font-size: 36px;
+}
+
+.hero p {
+    color: #ddd8ff;
+}
+
+main {
+    padding: 0 30px 40px;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.game {
+    background: #1c1d30;
+    border: 1px solid #30314b;
+    border-radius: 14px;
+    padding: 22px;
+    transition: 0.2s;
+}
+
+.game:hover {
+    transform: translateY(-5px);
+    border-color: #9886ff;
+}
+
+.game .emoji {
+    font-size: 38px;
+}
+
+.game h3 {
+    color: #b4a6ff;
+}
+
+.game p {
+    color: #aaaabd;
+    min-height: 38px;
+}
+
+button {
+    background: #7562e9;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #9787ff;
+}
+
+.favorite {
+    background: #30314b;
+    margin-left: 5px;
+    padding: 12px;
+}
+
+footer {
+    text-align: center;
+    color: #77778e;
+    padding: 30px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎮 Algebra Problems 4 Fun</div>
+    <input id="search" placeholder="🔎 Search games..." oninput="searchGames()">
+</header>
+
+<section class="hero">
+    <h1>Welcome to the Arcade! 🎉</h1>
+    <p>Find your next favorite game. Play, explore, and have fun!</p>
+</section>
+
+<main>
+
+<h2>🔥 Popular Games</h2>
+
+<div class="games" id="games">
+
+    <div class="game" data-name="snow rider 3d">
+        <div class="emoji">🏂</div>
+        <h3>Snow Rider 3D</h3>
+        <p>Ride down snowy hills and dodge obstacles.</p>
+        <button onclick="playGame('snowrider')">Play</button>
+        <button class="favorite" onclick="favoriteGame(this)">⭐</button>
+    </div>
+
+    <div class="game" data-name="slope">
+        <div class="emoji">🔵</div>
+        <h3>Slope</h3>
+        <p>Race down a wild 3D obstacle course.</p>
+        <button onclick="playGame('slope')">Play</button>
+        <button class="favorite" onclick="favoriteGame(this)">⭐</button>
+    </div>
+
+    <div class="game" data-name="run 3">
+        <div class="emoji">🚀</div>
+        <h3>Run 3</h3>
+        <p>Explore space and avoid falling.</p>
+        <button onclick="playGame('run3')">Play</button>
+        <button class="favorite" onclick="favoriteGame(this)">⭐</button>
+    </div>
+
+    <div class="game" data-name="moto x3m">
+        <div class="emoji">🏍️</div>
+        <h3>Moto X3M</h3>
+        <p>Race motorcycles through obstacles.</p>
+        <button onclick="playGame('motox3m')">Play</button>
+        <button class="favorite" onclick="favoriteGame(this)">⭐</button>
+    </div>
+
+    <div class="game" data-name="blacktop police chase">
+        <div class="emoji">🚔</div>
+        <h3>Blacktop: Police Chase</h3>
+        <p>Take on exciting driving challenges.</p>
+        <button onclick="playGame('blacktop')">Play</button>
+        <button class="favorite" onclick="favoriteGame(this)">⭐</button>
+    </div>
+
+</div>
+
+<h2>⭐ Your Favorites</h2>
+<div id="favorites">
+    <p style="color:#aaaabd">Click a star on a game to add it to your favorites!</p>
+</div>
+
+</main>
+
+<footer>
+    Algebra Problems 4 Fun © 2026
+</footer>
+
+<script>
+
+function playGame(name) {
+    location.href = "play.html?game=" + name;
+}
+
+function searchGames() {
+    const query = document.getElementById("search").value.toLowerCase();
+
+    document.querySelectorAll(".game").forEach(game => {
+        game.style.display =
+            game.dataset.name.includes(query) ? "block" : "none";
+    });
+}
+
+function favoriteGame(button) {
+    const game = button.closest(".game");
+    const name = game.dataset.name;
+
+    let favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
+
+    if (favorites.includes(name)) {
+        favorites = favorites.filter(item => item !== name);
+        button.textContent = "⭐";
+    } else {
+        favorites.push(name);
+        button.textContent = "★";
+    }
+
+    localStorage.setItem("favorites", JSON.stringify(favorites));
+    showFavorites();
+}
+
+function showFavorites() {
+    const favorites = JSON.parse(localStorage.getItem("favorites") || "[]");
+    const container = document.getElementById("favorites");
+
+    container.innerHTML = "";
+
+    if (favorites.length === 0) {
+        container.textContent = "No favorites yet!";
+        return;
+    }
+
+    favorites.forEach(name => {
+        const game = document.querySelector(
+            '.game[data-name="' + name + '"]'
+        );
+
+        if (game) {
+            const button = document.createElement("button");
+            button.textContent = game.querySelector("h3").textContent;
+            button.style.margin = "5px";
+            button.onclick = () => playGame(
+                name === "snow rider 3d" ? "snowrider" :
+                name === "blacktop police chase" ? "blacktop" :
+                name.replaceAll(" ", "")
+            );
+            container.appendChild(button);
+        }
+    });
+}
+
+showFavorites();
+
+</script>
+
+</body>
+</html>
