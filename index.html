@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algebra Problems 4 Fun</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #10111b;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #191a2b;
+    padding: 22px 35px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    color: #9585ff;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.search {
+    padding: 12px;
+    border-radius: 9px;
+    border: 1px solid #393950;
+    background: #25263b;
+    color: white;
+    width: 240px;
+}
+
+main {
+    padding: 35px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #41318d, #202c60);
+    padding: 45px;
+    border-radius: 18px;
+    margin-bottom: 35px;
+}
+
+.hero h1 {
+    font-size: 36px;
+}
+
+h2 {
+    margin-top: 35px;
+}
+
+.games {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.game {
+    background: #202136;
+    border: 1px solid #30314b;
+    border-radius: 13px;
+    padding: 22px;
+    transition: 0.2s;
+}
+
+.game:hover {
+    transform: translateY(-5px);
+    border-color: #9585ff;
+}
+
+.game h3 {
+    color: #b4a8ff;
+}
+
+.game p {
+    color: #aaaabd;
+}
+
+.game button {
+    background: #7665ed;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 17px;
+    cursor: pointer;
+}
+
+.game button:hover {
+    background: #9585ff;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #77778e;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎮 Algebra Problems 4 Fun</div>
+    <input class="search" id="search"
+    placeholder="Search games..." oninput="searchGames()">
+</header>
+
+<main>
+
+<section class="hero">
+    <h1>Welcome to the Arcade!</h1>
+    <p>Discover games, challenge yourself, and have fun.</p>
+</section>
+
+<h2>🔥 Popular Games</h2>
+
+<div class="games" id="games">
+
+    <div class="game" data-name="snow rider 3d">
+        <h3>🏂 Snow Rider 3D</h3>
+        <p>Dodge obstacles and ride through the snow!</p>
+        <button onclick="openGame('https://www.snowrider3d.com/')">
+            Play Game
+        </button>
+    </div>
+
+    <div class="game" data-name="slope">
+        <h3>🔵 Slope</h3>
+        <p>Roll down a challenging 3D course.</p>
+        <button onclick="openGame('https://slopegame.io/')">
+            Play Game
+        </button>
+    </div>
+
+    <div class="game" data-name="run 3">
+        <h3>🚀 Run 3</h3>
+        <p>Run through space and avoid falling!</p>
+        <button onclick="openGame('https://www.coolmathgames.com/0-run-3')">
+            Play Game
+        </button>
+    </div>
+
+    <div class="game" data-name="moto x3m">
+        <h3>🏍️ Moto X3M</h3>
+        <p>Race through exciting obstacle courses.</p>
+        <button onclick="openGame('https://www.coolmathgames.com/')">
+            Find Game
+        </button>
+    </div>
+
+</div>
+
+</main>
+
+<footer>
+    Algebra Problems 4 Fun • Made for fun!
+</footer>
+
+<script>
+function openGame(url) {
+    window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function searchGames() {
+    let search = document.getElementById("search")
+        .value.toLowerCase();
+
+    document.querySelectorAll(".game").forEach(game => {
+        game.style.display =
+            game.dataset.name.includes(search) ? "block" : "none";
+    });
+}
+</script>
+
+</body>
+</html>
